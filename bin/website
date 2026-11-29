@@ -1,0 +1,50 @@
+#!/bin/sh
+set -eu
+
+cd "$(dirname "$0")/.."
+project_dir="$(pwd -P)"
+local_ruby="$(dirname "$project_dir")/.website-build/ruby"
+
+if [ -x "$local_ruby/bin/ruby" ]; then
+  export PATH="$local_ruby/bin:$PATH"
+  export GEM_HOME="$local_ruby/share/rubygems"
+  export GEM_PATH="$GEM_HOME"
+  export BUNDLE_BUILD__EVENTMACHINE="${BUNDLE_BUILD__EVENTMACHINE:---with-openssl-dir=$local_ruby}"
+fi
+
+export BUNDLE_PATH="${BUNDLE_PATH:-$project_dir/vendor/bundle}"
+export BUNDLE_FROZEN=true
+bundler_version="$(awk '/^BUNDLED WITH$/ {getline; print $1}' Gemfile.lock)"
+
+run_bundle() {
+  ruby -EUTF-8 -rrubygems -e 'load Gem.bin_path("bundler", "bundle", ARGV.shift)' -- "$bundler_version" "$@"
+}
+
+require_ruby() {
+  ruby -e 'abort "Select a project Ruby 3.4 installation before continuing." unless RUBY_VERSION.start_with?("3.4.")'
+}
+
+case "${1:-}" in
+  install)
+    require_ruby
+    if ! ruby -S gem list --installed bundler --version "$bundler_version" >/dev/null; then
+      ruby -S gem install bundler -v "$bundler_version" --no-document
+    fi
+    run_bundle install
+    ;;
+  build)
+    require_ruby
+    JEKYLL_ENV=production run_bundle exec jekyll build --trace
+    ;;
+  preview)
+    if [ ! -f "$project_dir/_site/index.html" ]; then
+      printf '%s\n' 'Build the website first with bin/website build.' >&2
+      exit 1
+    fi
+    exec python3 -m http.server "${2:-4000}" --bind 127.0.0.1 --directory "$project_dir/_site"
+    ;;
+  *)
+    printf '%s\n' 'Usage: bin/website {install|build|preview [port]}' >&2
+    exit 2
+    ;;
+esac

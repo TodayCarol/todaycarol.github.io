@@ -1,0 +1,105 @@
+---
+layout: academic
+---
+{% assign language = page.language %}
+{% assign labels = site.data.interface[language] %}
+{% assign profile = site.data.profile %}
+{% assign academic = site.data.academic %}
+{% assign prefix = '' %}
+{% if language == 'zh' %}{% assign prefix = '/zh' %}{% endif %}
+{% if page.section == 'about' %}
+  {% include academic-home.liquid %}
+{% else %}
+  <header class="page-intro">
+    <div class="wrap">
+      <h1>{{ page.title }}</h1>
+      {% if page.section == 'collaboration' %}
+        <p>{{ profile.collaboration[language] }}</p>
+      {% elsif page.lead %}
+        <p>{{ page.lead }}</p>
+      {% endif %}
+    </div>
+  </header>
+  <div class="wrap page-content">
+    {% case page.section %}
+      {% when 'research' %}
+        {% include current-research.liquid %}
+        {% for pillar in site.data.research %}
+          <section class="research-row" id="{{ pillar.id }}" aria-labelledby="{{ pillar.id }}-heading">
+            <h2 id="{{ pillar.id }}-heading">{{ pillar.title[language] }}</h2>
+            <div>
+              <p class="research-question">{{ pillar.summary[language] }}</p>
+              <p>{{ pillar.methods[language] }}</p>
+              {% assign topics = pillar.topics[language] %}
+              {% include topic-list.liquid entries=topics %}
+              {% if pillar.id == 'translation' %}
+                <a class="text-link" href="{{ '/publications/#selected' | prepend: prefix | relative_url }}">{{ labels.selected }}</a>
+              {% endif %}
+            </div>
+          </section>
+        {% endfor %}
+      {% when 'publications' %}
+        <nav class="section-nav" aria-label="{{ page.title | escape }}">
+          <a href="#journal-articles">{{ labels.journals }}</a>
+          <a href="#conferences">{{ labels.conference }}</a>
+        </nav>
+        <section class="content-section bibliography by-year" id="journal-articles">
+          <h2>{{ labels.journals }}</h2>
+          <p class="muted" id="selected">{{ labels.cofirst_note }}</p>
+          {% bibliography --query @article %}
+        </section>
+        {% include conference-records.liquid %}
+      {% when 'achievements' %}
+        {% include localized-records.liquid records=academic.grants title=labels.grants id='grants' %}
+        {% include localized-records.liquid records=academic.honors title=labels.honors id='honors' %}
+        {% include patent-records.liquid %}
+        {% include localized-records.liquid records=academic.international title=labels.international id='international' show_photos=true %}
+      {% when 'cv' %}
+        {% include localized-records.liquid records=academic.appointments title=labels.appointments id='appointments' %}
+        {% include localized-records.liquid records=academic.education title=labels.education id='education' %}
+        <section class="content-section">
+          <h2>{{ labels.interests }}</h2>
+          <ul class="plain-list interests" role="list">
+            {% for pillar in site.data.research %}
+              <li>
+                <a href="{{ '/research/#' | append: pillar.id | prepend: prefix | relative_url }}">{{ pillar.title[language] }}</a>
+              </li>
+            {% endfor %}
+          </ul>
+        </section>
+        <section class="content-section">
+          <h2>{{ labels.journals }}</h2>
+          <a class="text-link" href="{{ '/publications/#journal-articles' | prepend: prefix | relative_url }}">{{ labels.all_publications }}</a>
+        </section>
+        {% include conference-records.liquid %}
+        {% include patent-records.liquid %}
+        {% include localized-records.liquid records=academic.honors title=labels.honors id='honors' %}
+        {% include localized-records.liquid records=academic.international title=labels.international id='international' %}
+        <section class="content-section">
+          <h2>{{ labels.skills }}</h2>
+          {% assign skills = academic.skills[language] %}
+          {% include topic-list.liquid entries=skills %}
+        </section>
+      {% when 'collaboration' %}
+        <section class="content-section" id="contact">
+          <h2>{{ labels.contact }}</h2>
+          {% include profile-links.liquid show_address=true %}
+        </section>
+        <section class="content-section">
+          <h2>{{ labels.collaboration_topics }}</h2>
+          <ul class="record-list collaboration-topics" role="list">
+            {% for topic in site.data.collaboration %}
+              <li>
+                <h3>{{ topic.title[language] }}</h3>
+                <p>{{ topic.summary[language] }}</p>
+              </li>
+            {% endfor %}
+          </ul>
+        </section>
+      {% when 'missing' %}
+        <a class="text-link" href="{{ '/' | relative_url }}">{{ labels.return_home }}</a>
+        <a class="text-link" href="{{ '/zh/' | relative_url }}" lang="zh-Hans">{{ site.data.interface.zh.return_home }}</a>
+    {% endcase %}
+    {{ content }}
+  </div>
+{% endif %}

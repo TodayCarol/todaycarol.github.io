@@ -1,0 +1,33 @@
+{% assign highlighted_conferences = academic.conferences | where: 'highlight', true %}
+{% assign highlighted_visits = academic.international | where: 'highlight', true %}
+{% assign highlights = highlighted_conferences | concat: highlighted_visits %}
+{% if highlights.size > 0 %}
+  <section class="home-section" id="highlights">
+    <div class="section-heading">
+      <h2>{{ labels.highlights }}</h2>
+      <a class="text-link" href="{{ '/achievements/' | prepend: prefix | relative_url }}">{{ labels.explore_achievements }}</a>
+    </div>
+    <div class="highlight-grid">
+      {% for item in highlights %}
+        <article class="highlight">
+          {% include academic-photo.liquid photo=item.photo %}
+          <p class="record-kicker">
+            {{ item.institution[language] -}}
+            {%- if item.type %} · {{ item.type[language] }}{% endif %}
+          </p>
+          {% if item.type %}
+            <h3 lang="en">{{ item.title }}</h3>
+          {% else %}
+            <h3>{{ item.title[language] }}</h3>
+          {% endif %}
+          <p class="record-meta">{{ item.location[language] }} · {{ item.date[language] }}</p>
+          {% if item.url %}
+            <a class="text-link" href="{{ item.url | escape }}">{{ labels.record }}</a>
+          {% else %}
+            <a class="text-link" href="{{ '/achievements/#international' | prepend: prefix | relative_url }}">{{ labels.international }}</a>
+          {% endif %}
+        </article>
+      {% endfor %}
+    </div>
+  </section>
+{% endif %}

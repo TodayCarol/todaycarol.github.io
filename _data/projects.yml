@@ -1,0 +1,33 @@
+- id: fever-of-unknown-origin
+  title:
+    en: Multi-Agent AI for Fever of Unknown Origin
+    zh: 面向发热待查诊疗的多智能体人工智能研究
+  category:
+    en: Complex Clinical Decision-Making
+    zh: 复杂临床决策
+  status: ongoing
+  summary:
+    en: This research explores how medical large language models and multi-agent approaches can support diagnostic reasoning and collaborative decision-making in fever of unknown origin, where clinicians must weigh diverse evidence under uncertainty.
+    zh: 探索医学大语言模型与多智能体协作在发热待查诊疗中的应用，重点关注证据不一且存在不确定性时的诊断推理与协同决策。
+- id: evidence-lifecycle
+  title:
+    en: Clinical AI Evaluation & Evidence Lifecycle
+    zh: 临床人工智能评价与证据生命周期
+  category:
+    en: Evaluation Methodology
+    zh: 评价方法学
+  status: ongoing
+  summary:
+    en: This research examines how to assess clinical evidence when medical AI systems change. It focuses on when existing evidence still applies, when clinical revalidation is needed, and how to manage evidence across the AI lifecycle.
+    zh: 关注医疗 AI 系统发生变化后，既有临床证据何时仍然适用、何时需要临床再验证，以及如何在系统全生命周期内开展循证评价与治理。
+- id: rare-disease-mdt
+  title:
+    en: Rare Disease AI & Multidisciplinary Decision-Making
+    zh: 罕见病人工智能与多学科临床决策
+  category:
+    en: Clinical AI Translation
+    zh: 临床 AI 转化
+  status: ongoing
+  summary:
+    en: I contribute to AI-assisted multidisciplinary care in rare diseases by examining differences between AI-generated clinical recommendations and expert assessments, and by using clinical feedback to propose system refinements.
+    zh: 参与罕见病多学科诊疗中的临床 AI 应用，比较 AI 生成的诊疗建议与专家意见，并根据实际临床反馈提出系统改进建议。

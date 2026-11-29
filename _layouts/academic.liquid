@@ -1,0 +1,108 @@
+{% assign language = page.language | default: 'en' %}
+{% assign labels = site.data.interface[language] %}
+{% assign profile = site.data.profile %}
+{% assign route = site.data.interface.routes | find: 'id', page.section %}
+{% assign prefix = '' %}
+{% assign document_language = 'en' %}
+{% assign og_locale = 'en_US' %}
+{% if language == 'zh' %}
+  {% assign prefix = '/zh' %}
+  {% assign document_language = 'zh-Hans' %}
+  {% assign og_locale = 'zh_CN' %}
+{% endif %}
+{% assign name = profile.name[language] %}
+{% assign title = name %}
+{% unless page.section == 'about' %}
+  {% assign title = page.title | append: ' | ' | append: name %}
+{% endunless %}
+{% assign canonical = page.url | absolute_url %}
+<!doctype html>
+<html lang="{{ document_language }}">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#1b3448">
+    <title>{{ title | escape }}</title>
+    <meta name="description" content="{{ page.description | escape }}">
+    <link rel="canonical" href="{{ canonical }}">
+    {% if route %}
+      {% assign english = route.path | absolute_url %}
+      {% assign chinese = route.path | prepend: '/zh' | absolute_url %}
+      <link rel="alternate" hreflang="en" href="{{ english }}">
+      <link rel="alternate" hreflang="zh-Hans" href="{{ chinese }}">
+      <link rel="alternate" hreflang="x-default" href="{{ english }}">
+    {% endif %}
+    {% if page.section == 'missing' %}<meta name="robots" content="noindex">{% endif %}
+    <meta property="og:type" content="{% if page.section == 'about' %}profile{% else %}website{% endif %}">
+    <meta property="og:title" content="{{ title | escape }}">
+    <meta property="og:description" content="{{ page.description | escape }}">
+    <meta property="og:site_name" content="{{ name | escape }}">
+    <meta property="og:url" content="{{ canonical }}">
+    <meta property="og:locale" content="{{ og_locale }}">
+    <meta property="og:locale:alternate" content="{% if language == 'zh' %}en_US{% else %}zh_CN{% endif %}">
+    <meta property="og:image" content="{{ '/assets/img/academic-preview.png' | absolute_url }}">
+    <meta property="og:image:alt" content="{{ name | escape }}">
+    <link rel="icon" href="{{ '/assets/img/academic-icon.png' | relative_url }}" type="image/png">
+    <link rel="stylesheet" href="{{ '/assets/css/academic.css' | relative_url }}">
+  </head>
+  <body>
+    <a class="skip" href="#main">{{ labels.skip }}</a>
+    <header class="site-header">
+      <div class="wrap header-inner">
+        <a class="wordmark" href="{{ '/' | prepend: prefix | relative_url }}">{{ name }}</a>
+        <details class="mobile-menu">
+          <summary aria-controls="site-navigation">{{ labels.menu }}</summary>
+        </details>
+        <nav class="site-nav" id="site-navigation" aria-label="{{ labels.navigation }}">
+          {% for item in site.data.interface.routes %}
+            <a
+              href="{{ item.path | prepend: prefix | relative_url }}"
+              {% if item.id == page.section %}
+                aria-current="page"
+              {% endif %}
+            >
+              {{- item[language] -}}
+            </a>
+          {% endfor %}
+        </nav>
+        <nav class="language-nav" aria-label="{{ labels.language }}">
+          {% assign switch_path = route.path | default: '/' %}
+          <a
+            href="{{ switch_path | relative_url }}"
+            lang="en"
+            hreflang="en"
+            {% if language == 'en' %}
+              aria-current="page"
+            {% endif %}
+            >EN</a
+          >
+          <a
+            href="{{ switch_path | prepend: '/zh' | relative_url }}"
+            lang="zh-Hans"
+            hreflang="zh-Hans"
+            {% if language == 'zh' %}
+              aria-current="page"
+            {% endif %}
+            >中文</a
+          >
+        </nav>
+      </div>
+    </header>
+    <main id="main" tabindex="-1">
+      {{ content }}
+    </main>
+    <footer class="site-footer">
+      <div class="wrap footer-inner">
+        <div>
+          <p class="footer-name">{{ name }}</p>
+          <p>{{ profile.identity[language] }}</p>
+          <p class="copyright">
+            © {{ site.time | date: '%Y' }}
+            {{ name }}
+          </p>
+        </div>
+        {% include profile-links.liquid %}
+      </div>
+    </footer>
+  </body>
+</html>

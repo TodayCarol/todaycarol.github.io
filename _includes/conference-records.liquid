@@ -1,0 +1,6 @@
+{% if academic.conferences.size > 0 %}
+  <section class="content-section" id="conferences">
+    <h2>{{ labels.conference }}</h2>
+    {% include conference-list.liquid records=academic.conferences %}
+  </section>
+{% endif %}

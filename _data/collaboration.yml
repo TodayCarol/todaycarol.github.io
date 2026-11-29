@@ -1,0 +1,24 @@
+- title:
+    en: Clinical AI Evaluation
+    zh: 临床人工智能评价
+  summary:
+    en: Evaluation methodology, clinical validation, evidence applicability, and evidence lifecycle management.
+    zh: 评价方法学、临床验证、证据适用性与证据生命周期管理。
+- title:
+    en: Medical LLMs & Multi-Agent Systems
+    zh: 医学大语言模型与多智能体系统
+  summary:
+    en: Clinical reasoning, multi-agent approaches, and AI-assisted complex diagnosis.
+    zh: 临床推理、多智能体协作与人工智能辅助复杂疾病诊断。
+- title:
+    en: Clinical AI Translation
+    zh: 临床人工智能转化
+  summary:
+    en: Clinical workflow integration, human–AI collaboration, and feedback-driven evaluation in real-world clinical settings.
+    zh: 临床工作流程整合、人机协作，以及真实临床场景中基于反馈的评价。
+- title:
+    en: Clinical & Translational Research
+    zh: 临床与转化医学研究
+  summary:
+    en: Interdisciplinary research in cardiovascular medicine, clinical epidemiology, and evidence-driven healthcare innovation.
+    zh: 心血管医学、临床流行病学与循证医疗创新中的跨学科研究。

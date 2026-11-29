@@ -1,0 +1,55 @@
+- id: evaluation
+  title:
+    en: Clinical AI Evaluation & Evidence Lifecycle
+    zh: 临床人工智能评价与证据生命周期
+  summary:
+    en: How should clinical evidence be evaluated and renewed when a medical AI system changes?
+    zh: 医疗AI系统发生变更后，应如何评价原有证据并在需要时更新证据？
+  methods:
+    en: I am interested in evaluation methods that clarify when existing evidence still applies, when clinical revalidation is needed, and how to document those decisions for responsible governance.
+    zh: 关注如何通过评价方法判断既有证据的适用范围、识别何时需要重新进行临床验证，并记录判断依据，为负责任的医疗AI治理提供支持。
+  topics:
+    en:
+      [
+        Clinical AI evaluation methodology,
+        Evidence applicability after medical AI changes,
+        Evidence lifecycle,
+        Clinical validation and revalidation,
+        Responsible medical AI governance,
+      ]
+    zh: [临床AI评价方法学, 医疗AI变更后的证据适用性, 证据生命周期, 临床验证与再验证, 负责任的医疗AI治理]
+- id: decision-making
+  title:
+    en: Medical AI & Complex Clinical Decision-Making
+    zh: 医疗人工智能与复杂临床决策
+  summary:
+    en: How can AI support clinicians when diagnosis requires integrating incomplete evidence and multiple specialties?
+    zh: 当诊断需要整合不完整的证据和多学科意见时，AI可以为临床医生提供哪些支持？
+  methods:
+    en: I am interested in how to evaluate medical language models and multi-agent approaches for complex reasoning, including the quality of diagnostic reasoning and their place in clinician-led workflows.
+    zh: 关注如何评价医学大语言模型和多智能体方法在复杂推理中的表现，包括诊断推理质量及其在临床医生主导的工作流程中的作用。
+  topics:
+    en:
+      [
+        Medical large language models,
+        Multi-agent systems,
+        Complex clinical reasoning,
+        Fever of unknown origin,
+        Rare disease diagnosis,
+        Multidisciplinary clinical decision-making,
+        Human–AI collaboration,
+      ]
+    zh: [医学大语言模型, 多智能体系统, 复杂临床推理, 不明原因发热, 罕见病诊断, 多学科临床决策, 人机协作]
+- id: translation
+  title:
+    en: Clinical & Translational Research
+    zh: 临床与转化医学研究
+  summary:
+    en: How can clinical and molecular data together inform the study of cardiovascular and other complex diseases?
+    zh: 如何综合临床数据与分子数据，推进心血管疾病及其他复杂疾病研究？
+  methods:
+    en: My published work includes studies of heart failure and the oral microbiome, as well as multi-omics research in coronary artery disease and hereditary transthyretin amyloidosis.
+    zh: 已发表研究涵盖心力衰竭与口腔微生物组，以及冠状动脉疾病和遗传性转甲状腺素蛋白淀粉样变性的多组学研究。
+  topics:
+    en: [Cardiovascular medicine, Heart failure, Microbiome research, Multi-omics, Clinical epidemiology, Translational medicine]
+    zh: [心血管医学, 心力衰竭, 微生物组学, 多组学, 临床流行病学, 转化医学]

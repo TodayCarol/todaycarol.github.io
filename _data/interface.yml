@@ -1,0 +1,96 @@
+routes:
+  - { id: about, path: /, en: About, zh: 简介 }
+  - { id: research, path: /research/, en: Research, zh: 研究 }
+  - { id: publications, path: /publications/, en: Publications, zh: 学术论文 }
+  - { id: achievements, path: /achievements/, en: Achievements, zh: 学术成果 }
+  - { id: cv, path: /cv/, en: CV, zh: 学术履历 }
+  - { id: collaboration, path: /collaboration/, en: Collaboration, zh: 学术合作 }
+en:
+  skip: Skip to main content
+  navigation: Main navigation
+  language: Language
+  menu: Menu
+  biography: About Me
+  research: Research Focus
+  selected: Selected Publications
+  journals: Journal Articles
+  all_publications: View all publications
+  highlights: Academic Highlights
+  collaboration: Collaboration
+  explore_research: Explore research
+  explore_achievements: View academic achievements
+  collaboration_link: Explore collaboration
+  updates: Academic Updates
+  projects: Current Research
+  ongoing: Ongoing research
+  contact: Contact
+  email: Email
+  selected_article: Selected
+  cofirst_note: Co-first author indicates equal contribution as specified in the original publication.
+  pmc: PMC full text
+  conference: Conference Presentations
+  record: Conference record
+  abstract: Published abstract
+  appointments: Academic Appointments
+  education: Education
+  international: International Academic Experience
+  honors: Honors & Awards
+  grants: Research Grants
+  patents: Granted Patents
+  patent_record: Patent record
+  patent_translation: English titles are translations.
+  patent_role: Co-inventor
+  granted: Granted
+  application: Application
+  skills: Research Skills
+  interests: Research Interests
+  first: First author
+  cofirst: Co-first author
+  coauthor: Co-author
+  collaboration_topics: Areas for Collaboration
+  missing: Page not found
+  return_home: Return to homepage
+zh:
+  skip: 跳转至主要内容
+  navigation: 主导航
+  language: 语言
+  menu: 菜单
+  biography: 个人简介
+  research: 研究方向
+  selected: 精选论文
+  journals: 期刊论文
+  all_publications: 查看全部论文
+  highlights: 学术亮点
+  collaboration: 学术合作
+  explore_research: 了解研究方向
+  explore_achievements: 查看学术成果
+  collaboration_link: 了解合作方向
+  updates: 学术动态
+  projects: 当前研究
+  ongoing: 正在开展
+  contact: 联系方式
+  email: 邮件联系
+  selected_article: 精选
+  cofirst_note: 共同第一作者以原始论文正式作者贡献声明为准。
+  pmc: PMC 全文
+  conference: 学术会议报告
+  record: 会议记录
+  abstract: 已发表摘要
+  appointments: 学术任职
+  education: 教育经历
+  international: 国际学术经历
+  honors: 荣誉与奖励
+  grants: 科研资助
+  patents: 授权专利
+  patent_record: 专利记录
+  patent_role: 共同发明人
+  granted: 授权日期
+  application: 申请号
+  skills: 科研技能
+  interests: 研究兴趣
+  first: 第一作者
+  cofirst: 共同第一作者
+  coauthor: 合著作者
+  collaboration_topics: 合作方向
+  missing: 找不到页面
+  return_home: 返回首页

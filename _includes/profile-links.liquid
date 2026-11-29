@@ -1,0 +1,16 @@
+{% assign academic_email = site.data.profile.email %}
+{% assign link_labels = site.data.interface[language] %}
+<ul class="profile-links" role="list">
+  {% if academic_email %}
+    <li>
+      <a class="email-link" href="mailto:{{ academic_email | escape }}">
+        {% if include.show_address %}{{ academic_email | escape }}{% else %}{{ link_labels.email }}{% endif %}
+      </a>
+    </li>
+  {% endif %}
+  {% for link in site.data.profile.links %}
+    <li>
+      <a href="{{ link.url | escape }}" rel="me">{{ link.label | escape }}</a>
+    </li>
+  {% endfor %}
+</ul>

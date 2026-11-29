@@ -1,0 +1,113 @@
+appointments:
+  - title:
+      en: Clinical Postdoctoral Fellow & Internal Medicine Resident
+      zh: 临床医学博士后、内科住院医师
+    institution:
+      en: Peking Union Medical College Hospital (PUMCH)
+      zh: 北京协和医院
+    date:
+      en: Aug 2025 – Present
+      zh: 2025年8月至今
+education:
+  - title:
+      en: Doctor of Medicine (MD)
+      zh: 临床医学博士（MD）
+    institution:
+      en: Peking Union Medical College
+      zh: 北京协和医学院
+    date:
+      en: Jan 2020 – Jul 2025
+      zh: 2020年1月—2025年7月
+  - title:
+      en: Second Degree in Economics
+      zh: 经济学第二学位
+    institution:
+      en: Tsinghua University · School of Economics and Management
+      zh: 清华大学经济管理学院
+    date:
+      en: Sep 2018 – Jun 2021
+      zh: 2018年9月—2021年6月
+  - title:
+      en: Premedical Education in the Eight-Year Medical Program
+      zh: 临床医学八年制医学预科
+    institution:
+      en: Tsinghua University · School of Life Sciences
+      zh: 清华大学生命科学学院
+    date:
+      en: Sep 2017 – Jan 2020
+      zh: 2017年9月—2020年1月
+international:
+  - title: { en: Winter School, zh: 冬季学校 }
+    institution: { en: Hanyang University, zh: 汉阳大学 }
+    date: { en: Jan – Feb 2025, zh: 2025年1—2月 }
+  - title: { en: Clinical Visiting Program, zh: 临床访学 }
+    institution: { en: "University of California, San Francisco", zh: 加州大学旧金山分校 }
+    date: { en: Jul – Aug 2024, zh: 2024年7—8月 }
+  - title: { en: Semester Exchange, zh: 学期交换 }
+    institution: { en: University of British Columbia, zh: 不列颠哥伦比亚大学 }
+    date: { en: Aug – Dec 2019, zh: 2019年8—12月 }
+    location: { en: "Vancouver, Canada", zh: 加拿大温哥华 }
+    highlight: true
+    photo:
+      src: /assets/img/ubc-2019.webp
+      width: 1080
+      height: 720
+      alt:
+        en: Qingyang Wu by the University of British Columbia campus sign during her 2019 exchange
+        zh: 吴清扬在 2019 年交换学习期间于不列颠哥伦比亚大学校名标识旁留影
+  - title: { en: Summer School, zh: 暑期学校 }
+    institution: { en: King's College London, zh: 伦敦国王学院 }
+    date: { en: Jul 2018, zh: 2018年7月 }
+conferences:
+  - title: "Emotional Disorders: A Potential Bridge Connecting Oral Health and the Progression of Heart Failure"
+    institution: { en: AHA Scientific Sessions 2025, zh: 美国心脏协会科学年会 2025 }
+    type: { en: Poster presentation, zh: 海报汇报 }
+    date: { en: Nov 2025, zh: 2025年11月 }
+    location: { en: "New Orleans, USA", zh: 美国新奥尔良 }
+    doi: 10.1161/circ.152.suppl_3.4364909
+  - title: "Oral microbiome alterations in heart failure: unveiling potential biomarkers and pathways for diagnosis and severity prediction"
+    institution: { en: ESC Heart Failure 2024, zh: 欧洲心脏病学会心力衰竭大会 2024 }
+    type: { en: Oral presentation, zh: 口头报告 }
+    date: { en: May 2024, zh: 2024年5月 }
+    location: { en: "Lisbon, Portugal", zh: 葡萄牙里斯本 }
+    url: https://esc365.escardio.org/presentation/280257?resource=video
+    highlight: true
+    photo:
+      src: /assets/img/esc-2024.webp
+      width: 1080
+      height: 720
+      alt:
+        en: Qingyang Wu beside the Heart Failure 2024 conference screen in Lisbon
+        zh: 吴清扬在里斯本心力衰竭大会 2024 会场屏幕旁留影
+patents:
+  - id: CN115372628B
+    application: CN202210997694.5
+    title:
+      en: Metabolic Biomarkers Associated with Transthyretin Amyloidosis and Their Applications
+      zh: 与转甲状腺素蛋白淀粉样变性相关的代谢标志物及其应用
+    granted: "2023-04-11"
+    url: https://patents.google.com/patent/CN115372628B/zh
+  - id: CN115219705B
+    application: CN202210854261.4
+    title:
+      en: Application of Biomarkers in the Diagnosis of Cushing's Syndrome
+      zh: 生物标志物在库欣综合征诊断中的应用
+    granted: "2023-04-07"
+    url: https://patents.google.com/patent/CN115219705B/zh
+honors: []
+grants: []
+skills:
+  en:
+    [
+      Clinical research design,
+      Clinical reasoning,
+      Clinical AI evaluation,
+      Biostatistics,
+      R programming,
+      Clinical epidemiology,
+      Microbiome analysis,
+      Multi-omics data integration,
+      Scientific communication,
+      Interdisciplinary research collaboration,
+    ]
+  zh: [临床研究设计, 临床推理, 临床人工智能评价, 生物统计学, R语言编程, 临床流行病学, 微生物组分析, 多组学数据整合, 科学传播, 跨学科科研协作]

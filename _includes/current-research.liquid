@@ -1,0 +1,31 @@
+{% if site.data.projects.size > 0 %}
+  {% assign research_class = 'content-section' %}
+  {% if include.preview %}{% assign research_class = 'home-split' %}{% endif %}
+  <section class="{{ research_class }}" id="current-research">
+    <h2>{{ labels.projects }}</h2>
+    <ul class="record-list research-projects" role="list">
+      {% for project in site.data.projects %}
+        <li
+          {% unless include.preview %}
+            id="{{ project.id | escape }}"
+          {% endunless %}
+        >
+          <p class="record-kicker">
+            {{ project.category[language] -}}
+            {%- unless include.preview %} · {{ labels[project.status] }}{% endunless %}
+          </p>
+          <h3>
+            {% if include.preview %}
+              <a href="{{ '/research/#' | append: project.id | prepend: prefix | relative_url }}">{{ project.title[language] }}</a>
+            {% else %}
+              {{ project.title[language] }}
+            {% endif %}
+          </h3>
+          {% unless include.preview %}
+            <p>{{ project.summary[language] }}</p>
+          {% endunless %}
+        </li>
+      {% endfor %}
+    </ul>
+  </section>
+{% endif %}

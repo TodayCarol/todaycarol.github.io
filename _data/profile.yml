@@ -1,0 +1,34 @@
+name:
+  en: Qingyang Wu, MD
+  zh: 吴清扬
+identity:
+  en: Physician-Scientist & Clinical AI Researcher
+  zh: 临床医生与临床人工智能研究者
+mission:
+  en: Advancing trustworthy AI for complex clinical decisions.
+  zh: 推动可信人工智能在复杂临床决策中的应用。
+portrait:
+  src: /assets/img/portrait.webp
+  width: 760
+  height: 1064
+  alt:
+    en: Academic portrait of Qingyang Wu, MD
+    zh: 吴清扬的学术肖像
+email: Clearcarol001@163.com
+links:
+  - label: ORCID
+    url: https://orcid.org/0000-0002-4187-4842
+  - label: GitHub
+    url: https://github.com/TodayCarol
+biography:
+  en:
+    - I am a physician-scientist and clinical AI researcher at Peking Union Medical College Hospital (PUMCH), where I am a clinical postdoctoral fellow and internal medicine resident. My research focuses on the rigorous evaluation and responsible use of AI in complex clinical decision-making.
+    - My current research explores clinical AI evaluation and the evidence lifecycle, multi-agent approaches to fever of unknown origin, and the evaluation and refinement of AI-assisted multidisciplinary care in rare diseases.
+    - My published research spans cardiovascular medicine, microbiome research, and multi-omics. With academic training in medicine and economics, I am interested in connecting scientific evidence, technological innovation, and real-world healthcare needs.
+  zh:
+    - 吴清扬，临床医学博士，北京协和医院临床医学博士后、内科住院医师，主要从事临床医学与人工智能交叉研究，关注临床 AI 的严谨评价及其在复杂临床决策中的负责任应用。
+    - 目前的研究聚焦临床人工智能评价与证据生命周期、发热待查诊疗中的多智能体协作，以及罕见病多学科诊疗中的 AI 评价与系统优化。
+    - 已发表研究涉及心血管疾病、微生物组学及多组学。具有医学与经济学交叉教育背景，关注科学证据、技术创新与真实医疗需求之间的连接。
+collaboration:
+  en: I welcome interdisciplinary collaborations with researchers, clinicians, and technology teams interested in clinical AI evaluation, medical large language models, complex clinical decision-making, and evidence-driven healthcare innovation.
+  zh: 欢迎关注临床人工智能评价、医学大语言模型、复杂临床决策及循证医疗创新的科研人员、临床医生和技术团队开展跨学科合作。

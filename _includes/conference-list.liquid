@@ -1,0 +1,15 @@
+<ul class="record-list" role="list">
+  {% for item in include.records %}
+    <li>
+      <p class="record-kicker">{{ item.institution[language] }} · {{ item.type[language] }}</p>
+      <h3 lang="en">{{ item.title }}</h3>
+      <p class="record-meta">{{ item.location[language] }} · {{ item.date[language] }}</p>
+      {% if item.url -%}
+        <a class="text-link" href="{{ item.url | escape }}">{{ labels.record }}</a>
+      {%- endif %}
+      {% if item.doi -%}
+        <a class="text-link" href="https://doi.org/{{ item.doi }}">{{ labels.abstract }}</a>
+      {%- endif %}
+    </li>
+  {% endfor %}
+</ul>
