@@ -1,6 +1,6 @@
 # 吴清扬学术网站维护指南
 
-英文首页是 `/`，中文首页是 `/zh/`。六个栏目对应的页面在 [`_pages`](../_pages) 和 [`_pages/zh`](../_pages/zh)。改动源文件前先确认内容可公开。源码与构建输出都可能公开。
+英文首页是 `/`，中文首页是 `/zh/`。六个栏目对应的页面在 [`_pages`](../_pages) 和 [`_pages/zh`](../_pages/zh)。改动源文件前先确认内容可公开。源码与构建输出都可能公开。日常更新在具有 Git 历史的工作副本进行，从最新的 `origin/main` 建立分支。`ZIP` 快照可保留作备份。
 
 ## 内容更新
 
@@ -47,8 +47,8 @@ bin/website preview
 
 1. 使用 GitHub 用户站点时，[配置](../_config.yml) 的 `url` 为 `https://todaycarol.github.io`，`baseurl` 为空字符串。自定义域名启用后，更新 `url`，在 GitHub Pages 设置里核验并绑定域名，按 GitHub 指引配置 DNS 与 HTTPS。重新检查 canonical、hreflang、Open Graph 和 sitemap。
 2. 完成人工内容与隐私验收并取得部署批准后，先检查旧模板工作流与 Pages 源设置，再将已审查的源码合并到保留原远程历史的 `main`。确认 `main` 上只保留手动部署定义，随后启用仓库 Actions，并在 Settings → Pages → Source 选择 **GitHub Actions**，允许 `main` 使用 `github-pages` 环境。
-3. 通过 Actions → **Deploy academic website** → **Run workflow**，选 `main`。工作流先用锁定依赖构建，再上传 Pages artifact 并部署。部署后访问两种语言和各栏目，确认 Assets、sitemap 及 404。
-4. 回滚时，在 `main` 上用 `git revert` 生成反向提交，先本地复验，再合并并手动运行同一部署流程。保留原有提交记录。
+3. 通过 Actions → **Deploy academic website** → **Run workflow**，选 `main`。构建作业在 Ubuntu 24.04 上使用 Ruby 3.4.7 和锁定依赖，随后上传 Pages artifact 并部署。更新工作流里的 action 版本时，同步核对仓库的 Actions 允许列表。部署后访问两种语言和各栏目，确认 Assets、sitemap 及 404。
+4. 回滚时，先确认上一处已验收的发布标签。恢复相关站点文件并提交新的修复，或用 `git revert` 撤回引入问题的内容提交。保留手动部署配置与 Git 历史，复验后合并并手动运行同一工作流。
 5. ZIP 快照同步时，在独立目录从远程 `main` 创建有历史的工作副本，创建开发分支，将本地站点的源文件改动复制进去。核对因模板清理而应删除的已跟踪文件。审查 `git status --short`、`git diff --stat` 和暂存差异，确认审计报告、运行时依赖、构建物及截图均在公开提交之外。
 
 [GitHub Pages 自定义工作流](https://docs.github.com/en/pages/getting-started-with-github-pages/configuring-a-publishing-source-for-your-github-pages-site) · [自定义域名说明](https://docs.github.com/en/pages/configuring-a-custom-domain-for-your-github-pages-site/managing-a-custom-domain-for-your-github-pages-site)
