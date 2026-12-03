@@ -47,6 +47,12 @@ scholar:
   bibliography_list_attributes:
     role: list
 
+defaults:
+  - scope:
+      path: google3496017c7356c8d2.html
+    values:
+      sitemap: false
+
 include: ["_pages"]
 exclude:
   - AGENTS.md

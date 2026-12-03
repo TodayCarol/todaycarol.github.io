@@ -43,6 +43,10 @@ bin/website preview
 
 打开 [英文首页](http://127.0.0.1:4000/) 或 [中文首页](http://127.0.0.1:4000/zh/)。用 `Ctrl+C` 停止当前终端的服务。端口被占用时可运行 `bin/website preview 4001`。每次重新构建后刷新已有预览。发布前通过 `npm ci`、`npm run lint:prettier` 检查格式。
 
+## 搜索与站点所有权
+
+保留源码根目录的 Google Search Console HTML 验证文件原名及原始内容。文件无需 Front Matter。每次发布后确认同名线上地址能访问，且验证文件未进入 sitemap。英中首页的 ProfilePage JSON-LD 共享同一个 Person 标识，读取 `profile.yml` 的姓名、身份、肖像及平台链接，以及 `academic.yml` 中首条当前任职。更新后运行生产构建并检查两份首页生成的 JSON-LD。
+
 ## 域名、部署和回滚
 
 1. 使用 GitHub 用户站点时，[配置](../_config.yml) 的 `url` 为 `https://todaycarol.github.io`，`baseurl` 为空字符串。自定义域名启用后，更新 `url`，在 GitHub Pages 设置里核验并绑定域名，按 GitHub 指引配置 DNS 与 HTTPS。重新检查 canonical、hreflang、Open Graph 和 sitemap。

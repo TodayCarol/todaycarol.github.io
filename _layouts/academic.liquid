@@ -12,9 +12,11 @@
 {% endif %}
 {% assign name = profile.name[language] %}
 {% assign title = name %}
-{% unless page.section == 'about' %}
+{% if page.section == 'about' %}
+  {% assign title = name | append: ' | ' | append: profile.identity[language] %}
+{% else %}
   {% assign title = page.title | append: ' | ' | append: name %}
-{% endunless %}
+{% endif %}
 {% assign canonical = page.url | absolute_url %}
 <!doctype html>
 <html lang="{{ document_language }}">
@@ -44,6 +46,7 @@
     <meta property="og:image:alt" content="{{ name | escape }}">
     <link rel="icon" href="{{ '/assets/img/academic-icon.png' | relative_url }}" type="image/png">
     <link rel="stylesheet" href="{{ '/assets/css/academic.css' | relative_url }}">
+    {% if page.section == 'about' %}{% include academic-profile-jsonld.liquid %}{% endif %}
   </head>
   <body>
     <a class="skip" href="#main">{{ labels.skip }}</a>

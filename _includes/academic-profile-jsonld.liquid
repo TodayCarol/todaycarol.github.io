@@ -1,0 +1,29 @@
+{% assign current_appointment = site.data.academic.appointments | first %}
+{% assign english_home = '/' | absolute_url %}
+{% assign name_parts = profile.name.en | split: ', ' %}
+<script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "ProfilePage",
+    "url": {{ canonical | jsonify }},
+    "inLanguage": {{ document_language | jsonify }},
+    "mainEntity": {
+      "@type": "Person",
+      "@id": {{ english_home | append: '#person' | jsonify }},
+      "name": {{ name_parts | first | jsonify }},
+      "alternateName": {{ profile.name.zh | jsonify }},
+      "honorificSuffix": {{ name_parts | last | jsonify }},
+      "url": {{ english_home | jsonify }},
+      "description": {{ profile.identity.en | jsonify }},
+      "jobTitle": {{ current_appointment.title.en | jsonify }},
+      "affiliation": {
+        "@type": "Organization",
+        "name": {{ current_appointment.institution.en | split: ' (' | first | jsonify }}
+      },
+      {% if profile.portrait.src %}
+        "image": {{ profile.portrait.src | absolute_url | jsonify }},
+      {% endif %}
+      "sameAs": {{ profile.links | map: 'url' | jsonify }}
+    }
+  }
+</script>
